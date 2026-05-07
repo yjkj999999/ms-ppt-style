@@ -1,128 +1,68 @@
-# MS-PPT-Style Skill v1.0.0
+# MS-PPT-Style: Morgan Stanley PPT Generator
 
-> 摩根士丹利经典款PPT风格生成器 - 跨系统Skill包
+摩根士丹利经典款PPT风格生成器 - 一键生成专业金融报告风格PPT。
 
----
+Morgan Stanley classic PPT style generator - one-click professional financial report style presentation.
 
-## 📦 安装方式
+## Features
 
-### 方式1：复制到Skills目录（推荐）
+- **经典配色**: 摩根士丹利蓝(#003087) + 金色(#C9A227)
+- **渐变封面**: 极简深色渐变背景，居中双语标题
+- **全双语内容**: 所有页面中英对照
+- **专业图表**: 瀑布图、玫瑰图、雷达图、散点矩阵、堆叠图
+- **金融级排版**: 干净利落的投行报告风格
 
-```bash
-# QClaw
-cp -r MS-PPT-Skill ~/.qclaw/workspace/skills/
-
-# OpenClaw
-cp -r MS-PPT-Skill ~/.openclaw/workspace/skills/
-
-# WorkBuddy
-cp -r MS-PPT-Skill ~/.workbuddy/workspace/skills/
-```
-
-### 方式2：作为npm包使用
+## Installation
 
 ```bash
-npm install /path/to/MS-PPT-Skill
+npm install pptxgenjs
 ```
 
-### 方式3：直接引用
+## Quick Start
 
 ```javascript
-const msPPT = require("./MS-PPT-Skill");
-```
+const pptxgen = require("pptxgenjs");
+let pres = new pptxgen();
 
----
+// 定义摩根士丹利色彩
+const MS_BLUE = "003087";
+const MS_GOLD = "C9A227";
+const MS_DARK = "1A1A2E";
+const MS_WHITE = "FFFFFF";
 
-## 🚀 快速开始
+// 封面
+let slide1 = pres.addSlide();
+slide1.addShape(pres.shapes.RECTANGLE, {
+  x: 0, y: 0, w: 10, h: 5.625,
+  fill: { color: "0A1628" }
+});
+slide1.addText("Title Here", {
+  x: 0.5, y: 1.8, w: 9, h: 0.8,
+  fontSize: 46, fontFace: "Arial", color: MS_WHITE,
+  bold: true, align: "center"
+});
+slide1.addText("中文标题", {
+  x: 0.5, y: 2.7, w: 9, h: 0.5,
+  fontSize: 26, fontFace: "Arial", color: MS_GOLD,
+  align: "center"
+});
 
-```javascript
-const msPPT = require("ms-ppt-style");
-
-// 1. 创建演示文稿
-let pres = msPPT.createPresentation();
-
-// 2. 添加封面
-msPPT.addCover(pres, 
-  "Strategic Analysis",
-  "战略分析",
-  "Research Report | 研究报告",
-  "May 2026"
-);
-
-// 3. 添加内容页
-msPPT.addContentPage(pres,
-  "Key Findings",
-  "核心发现",
-  [
-    { type: "bullet", en: "First point", cn: "第一点" },
-    { type: "bullet", en: "Second point", cn: "第二点" }
-  ]
-);
-
-// 4. 保存
 pres.writeFile({ fileName: "output.pptx" });
 ```
 
----
+## Color Reference
 
-## 🎨 API 参考
+| 名称 | 色值 | 用途 |
+|------|------|------|
+| MS_BLUE | #003087 | 标题栏、强调 |
+| MS_GOLD | #C9A227 | 装饰线、点缀 |
+| MS_DARK | #1A1A2E | 深色背景 |
+| MS_WHITE | #FFFFFF | 正文背景 |
 
-### `createPresentation()`
-创建新的演示文稿对象
-
-### `addCover(pres, titleEn, titleCn, subtitle, date)`
-添加渐变背景封面
-
-### `addContentPage(pres, titleEn, titleCn, items)`
-添加带蓝色标题栏的内容页
-
-### `addMetricsPage(pres, titleEn, titleCn, metrics)`
-添加三栏指标卡片页
-
-### `addPieChart(pres, titleEn, titleCn, data)`
-添加玫瑰图/饼图
-
-### `addRadarChart(pres, titleEn, titleCn, series)`
-添加雷达图
-
-### `addStackedBarChart(pres, titleEn, titleCn, series)`
-添加堆叠条形图
-
----
-
-## 🎯 完整示例
-
-见 `test.js` - 生成包含封面、指标、内容、图表的完整演示文稿
-
----
-
-## 📁 文件结构
-
-```
-MS-PPT-Skill/
-├── SKILL.md          # Skill规范文档
-├── index.js          # 主入口文件
-├── package.json      # npm包配置
-├── test.js           # 测试示例
-└── README.md         # 本文件
-```
-
----
-
-## 🔧 系统兼容性
-
-| 系统 | 安装路径 | 状态 |
-|------|----------|------|
-| QClaw | `~/.qclaw/workspace/skills/` | ✅ 原生支持 |
-| OpenClaw | `~/.openclaw/workspace/skills/` | ✅ 兼容 |
-| WorkBuddy | `~/.workbuddy/workspace/skills/` | ⚠️ 需测试 |
-
----
-
-## 📄 License
+## License
 
 MIT
 
----
+## Author
 
-> 创建：2026-05-07 | 作者：QClaw (小龙虾)
+QClaw (小龙虾)
